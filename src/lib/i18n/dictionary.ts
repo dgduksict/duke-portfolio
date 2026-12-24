@@ -90,6 +90,27 @@ export interface Dictionary {
     readonly title: string;
     readonly body: string;
     readonly home: string;
+    readonly play: string;
+  };
+  /** The balls of yarn hidden in the scroll stories. */
+  readonly yarn: {
+    readonly hint: string;
+    readonly find: string;
+    readonly found: (count: number, total: number) => string;
+    readonly all: string;
+    readonly play: string;
+  };
+  /** Yarn Run, the game on the 404 page and at /play. */
+  readonly game: {
+    readonly title: string;
+    readonly body: string;
+    readonly start: string;
+    readonly jump: string;
+    readonly ready: string;
+    readonly over: string;
+    readonly score: (points: number) => string;
+    readonly best: (points: number) => string;
+    readonly result: (points: number, yarn: number) => string;
   };
 }
 
@@ -178,6 +199,25 @@ const en: Dictionary = {
     title: "Nothing here",
     body: "This page doesn't exist. Everything lives on the one page.",
     home: "Go to the portfolio",
+    play: "Or stay and play",
+  },
+  yarn: {
+    hint: "The cat has lost five balls of yarn on this page.",
+    find: "A hidden ball of yarn",
+    found: (count, total) => `Yarn found: ${count} of ${total}.`,
+    all: "All five balls of yarn found!",
+    play: "Play Yarn Run",
+  },
+  game: {
+    title: "Yarn Run",
+    body: "Hop over the bugs and the flower pots. Catch the yarn. Click, tap or press Space to jump.",
+    start: "Start Yarn Run",
+    jump: "Jump",
+    ready: "Press to start",
+    over: "Bump! Press to try again",
+    score: (points) => `Score ${points}`,
+    best: (points) => `Best ${points}`,
+    result: (points, yarn) => `Score ${points}, yarn caught: ${yarn}.`,
   },
 };
 
@@ -266,6 +306,25 @@ const mn: Dictionary = {
     title: "Энд юу ч алга",
     body: "Ийм хуудас байхгүй. Бүх зүйл нэг хуудсанд байгаа.",
     home: "Нүүр хуудас руу",
+    play: "Эсвэл үлдээд тогло",
+  },
+  yarn: {
+    hint: "Муур энэ хуудсанд таван бөөрөнхий утсаа гээчихжээ.",
+    find: "Нуугдсан бөөрөнхий утас",
+    found: (count, total) => `Олсон утас: ${total}-аас ${count}.`,
+    all: "Таван бөөрөнхий утас бүгд олдлоо!",
+    play: "Утасны гүйлт тоглох",
+  },
+  game: {
+    title: "Утасны гүйлт",
+    body: "Цох, цэцгийн савны дээгүүр үсэрч, утсаа барь. Үсрэхдээ дар, эсвэл Space товч ашигла.",
+    start: "Утасны гүйлт эхлүүлэх",
+    jump: "Үсрэх",
+    ready: "Дарж эхлүүлнэ үү",
+    over: "Мөргөчихлөө! Дахин дарж үзээрэй",
+    score: (points) => `Оноо ${points}`,
+    best: (points) => `Дээд оноо ${points}`,
+    result: (points, yarn) => `Оноо ${points}, барьсан утас: ${yarn}.`,
   },
 };
 

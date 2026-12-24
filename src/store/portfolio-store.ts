@@ -34,7 +34,7 @@ function createMemoryStorage(): StateStorage {
 const memoryStorage = createMemoryStorage();
 
 /** Uses localStorage only when it is actually usable (private modes, SSR). */
-function resolveStorage(): StateStorage {
+export function resolveStorage(): StateStorage {
   if (typeof window === "undefined") return memoryStorage;
   try {
     const candidate = window.localStorage;

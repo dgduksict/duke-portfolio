@@ -2,9 +2,12 @@
 
 import { Fragment } from "react";
 import { reveal } from "@/components/reveal/reveal";
+import { careerScene } from "@/components/story/career-scene";
+import { StoryStage } from "@/components/story/story-stage";
 import { Section } from "@/components/ui/section";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
+import { careerBeats } from "@/data/stories";
 import { useI18n } from "@/hooks/use-i18n";
 import { formatYearRange } from "@/lib/format";
 
@@ -13,6 +16,7 @@ export function Experience() {
 
   return (
     <Section id="experience" title={dict.experience.title}>
+      <StoryStage id="career" art={careerScene} beats={careerBeats} yarn={{ x: 70, y: 86 }} still={0.7} />
       <ol role="list" className="grid gap-10">
         {experience.map((entry) => {
           const headingId = `role-${entry.id}-title`;

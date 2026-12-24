@@ -4,6 +4,7 @@
 @import "../components/loader/loader.css";
 @import "../components/reveal/reveal.css";
 @import "../components/ruler/ruler.css";
+@import "../components/story/story.css";
 @import "../components/scene/scene.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

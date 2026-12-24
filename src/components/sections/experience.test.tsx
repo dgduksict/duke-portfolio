@@ -44,6 +44,7 @@ describe("Experience", () => {
     render(<Experience />);
     expect(screen.getByRole("heading", { level: 2, name: "Туршлага" })).toBeInTheDocument();
     const current = experience.filter((entry) => entry.end === null);
-    expect(screen.getAllByText(/2026 – одоо/)).toHaveLength(current.length);
+    // The roof story above the list repeats the years in its caption, which is a picture: count the entries only.
+    expect(screen.getAllByText(/2026 – одоо/, { ignore: "[aria-hidden] *" })).toHaveLength(current.length);
   });
 });
