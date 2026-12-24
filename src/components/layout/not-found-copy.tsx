@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { YarnRun } from "@/components/game/yarn-run";
 import { useI18n } from "@/hooks/use-i18n";
 
 export function NotFoundCopy() {
@@ -15,6 +16,8 @@ export function NotFoundCopy() {
       <Link href="/" className="btn btn-primary mt-8 max-w-full whitespace-normal text-center text-balance">
         {dict.notFound.home}
       </Link>
+      <h2 className="type-project mt-14 mb-4">{dict.notFound.play}</h2>
+      <YarnRun />
     </div>
   );
 }

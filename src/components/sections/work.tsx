@@ -3,6 +3,7 @@
 import { reveal } from "@/components/reveal/reveal";
 import { PixelIcon } from "@/components/ui/pixel-icons";
 import { Section } from "@/components/ui/section";
+import { ProjectStory } from "@/components/story/project-story";
 import { Pipeline } from "@/components/work/pipeline";
 import { projects } from "@/data/projects";
 import { useI18n } from "@/hooks/use-i18n";
@@ -57,6 +58,8 @@ export function Work() {
               </header>
 
               <p className="type-lead measure mt-3">{t(project.tagline)}</p>
+
+              <ProjectStory projectId={project.id} />
 
               <Pipeline stages={project.stages} label={`${dict.work.howItWorks}: ${stageNames}`} />
 
